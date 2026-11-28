@@ -1,0 +1,53 @@
+name: Mini projekat 3
+
+on:
+  push:
+    paths:
+      - "Mini projekat 3/**"
+      - ".github/workflows/mini-projekat-3.yml"
+  pull_request:
+    paths:
+      - "Mini projekat 3/**"
+      - ".github/workflows/mini-projekat-3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  provjere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: "Mini projekat 3"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: "Mini projekat 3/requirements*.txt"
+
+      - name: Instalacija zavisnosti
+        run: pip install -r requirements-dev.txt
+
+      - name: ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: mypy
+        run: mypy .
+
+      - name: pytest
+        run: pytest -v
+
+      - name: bandit
+        run: bandit -c pyproject.toml -r .
+
+      - name: pip-audit
+        run: pip-audit -r requirements-dev.txt
