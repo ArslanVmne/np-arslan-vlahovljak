@@ -2,7 +2,7 @@
 
 Pokretanje (PowerShell):
     $env:API_KEY = "<tajni kljuc>"
-    uvicorn main:app
+    python main.py        # ili: uvicorn main:app
 """
 
 import os
@@ -120,3 +120,12 @@ def create_app(
 
 
 app = create_app()
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    if len(os.environ.get("API_KEY", "")) < MIN_KEY_LENGTH:
+        print(f"Upozorenje: API_KEY nije postavljen ili ima manje od {MIN_KEY_LENGTH} znakova,")
+        print('pa ce svi zahtjevi dobiti 503. Postavi ga: $env:API_KEY = "..."')
+    uvicorn.run(app, host="127.0.0.1", port=8000)

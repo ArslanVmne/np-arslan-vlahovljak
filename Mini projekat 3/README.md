@@ -31,8 +31,10 @@ pip install -r requirements-dev.txt
 
 $env:API_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
 $env:API_KEY          # kopiraj ključ
-uvicorn main:app
+python main.py        # ili: uvicorn main:app
 ```
+
+U VS Code-u može i dugme ▶ (Run Python File), ali `API_KEY` mora biti postavljen u terminalu u kome se program pokreće.
 
 Dokumentacija i isprobavanje: <http://127.0.0.1:8000/docs> (dugme "Authorize").
 
