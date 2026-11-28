@@ -21,7 +21,6 @@ Dodati GitHub Actions workflow: ruff, mypy, pytest
 Pokrenuti bandit i pip-audit, ispraviti ili obrazložiti nalaze
 U README-u opisati najmanje tri rizika i mjere njihovog smanjenja
 
-Ocjenjuje se: testovi (2), CI (2), bezbjednosni pregled (1,5), README (0,5)
 ```
 
 **AI:** Pregledao lokalne foldere i moj GitHub repozitorijum. API iz nedjelje 5 nije našao, pa je predložio novi API i pitao gdje da postavi projekat.
@@ -50,17 +49,23 @@ Ocjenjuje se: testovi (2), CI (2), bezbjednosni pregled (1,5), README (0,5)
 
 **AI:** Objasnio da ključ nije sačuvan u projektu, nego ga ja postavljam sa `$env:API_KEY` prije pokretanja, i da važi samo u tom terminalu.
 
-**8. Prompt:** Zaustavi ti server.
 
-**AI:** Provjerio koji proces drži port 8000 i zaustavio ga.
-
-**9. Prompt:** Odvojiti AI log od README-a.
+**8. Prompt:** Odvojiti AI log od README-a.
 
 **AI:** Premjestio dnevnik rada u ovaj fajl, a u README-u ostavio kratak opis i link.
+
+**9. Prompt:** Sada mi objasni `models.py`, `security.py` i `test_api.py`.
+
+**AI:** Objasnio `models.py` (pravila za svako polje, `extra="forbid"`, `strict`, validator za format datuma i validator za dužinu boravka, razliku ulaznog i izlaznog modela), `security.py` (poređenje ključa u konstantnom vremenu i rate limiter sa fiksnim prozorom, uz njegovu slabost na granici dva prozora) i `test_api.py` (fixture, `parametrize`, pomoćna funkcija `payload` i grupe testova). Objasnio i zašto se granični slučajevi testiraju u parovima (npr. 6 i 7 noći, 30 i 31 noć).
+
+**10. Prompt:** Ažuriraj AI log (napravio sam i ja male izmjene u njemu) i push-uj.
+
+**AI:** Dodao korake 9 i 10, zadržao moje izmjene i push-ovao.
 
 ## Šta sam provjerio sam
 
 - Pokrenuo sam server sa `python main.py` i postavljenim ključem.
 - Kroz `/docs` sam napravio rezervaciju i pročitao je preko `GET`, i sve je radilo.
-- Tražio sam objašnjenje `main.py` dio po dio, da razumijem kod.
+- Tražio sam objašnjenje `main.py`, `models.py`, `security.py` i `test_api.py`, da razumijem kod.
+- Sam sam uredio ovaj AI log.
 - Tražio sam da server može da se pokrene iz VS Code-a sa `python main.py`.
