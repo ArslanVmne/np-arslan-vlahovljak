@@ -75,4 +75,6 @@ Iste provjere pokreće GitHub Actions: [mini-projekat-3.yml](../.github/workflow
 
 ## Korišćenje AI alata
 
-Za izradu je korišćen Claude Code (AI asistent u VS Code-u), koji je napisao kod, testove, CI workflow i dokumentaciju.
+Za izradu je korišćen Claude Code (AI asistent u VS Code-u), koji je napisao kod, testove, CI workflow i dokumentaciju. Ja sam tražio objašnjenja koda, izmjene (pokretanje sa `python main.py`) i sam testirao API kroz `/docs`.
+
+Svi moji promptovi i šta je AI uradio zapisani su u [AI_LOG.md](AI_LOG.md).
