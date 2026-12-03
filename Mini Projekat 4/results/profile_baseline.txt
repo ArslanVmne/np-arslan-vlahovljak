@@ -1,0 +1,27 @@
+1) timeit: cijela funkcija, 730,000 redova, 5 ponavljanja
+   pojedinačno: 5.378, 5.382, 5.303, 5.470, 5.312 s
+   medijana:    5.378 s
+   min / max:   5.303 / 5.470 s
+
+2) timeit: jedan poziv, medijana 5 mjerenja po 200,000 poziva
+   trailing_mean, 7 dana    0.550 µs
+   trailing_mean, 30 dana   1.529 µs
+   trailing_std, 30 dana    3.582 µs
+
+3) cProfile: sortirano po tottime
+         9461479 function calls (9461447 primitive calls) in 9.404 seconds
+
+   Ordered by: internal time
+   List reduced from 193 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   730000    3.059    0.000    3.215    0.000 baseline.py:37(trailing_std)
+        1    2.447    2.447    9.404    9.404 baseline.py:55(compute_demand_features)
+  1460000    1.970    0.000    1.970    0.000 baseline.py:27(trailing_mean)
+  3650003    0.744    0.000    0.744    0.000 {method 'append' of 'list' objects}
+   730000    0.328    0.000    0.441    0.000 baseline.py:48(z_score)
+        4    0.176    0.044    0.234    0.058 construction.py:580(sanitize_array)
+   730000    0.171    0.000    0.171    0.000 {method 'setdefault' of 'dict' objects}
+   700000    0.156    0.000    0.156    0.000 {built-in method math.sqrt}
+   730000    0.134    0.000    0.134    0.000 {built-in method builtins.abs}
+   730000    0.113    0.000    0.113    0.000 {built-in method math.isnan}
